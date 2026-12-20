@@ -10,7 +10,9 @@ published with GitHub Pages at <https://flatpak.bojanowski.me/>:
 - [Baseboard](https://github.com/TomaszBojanowski/baseboard), a native GNOME
   app for the sensors and fans of MSI motherboards on Linux;
 - [Harvest](https://github.com/TomaszBojanowski/harvest), a GNOME app that
-  imports photos from camera cards and verifies every copy.
+  imports photos from camera cards and verifies every copy;
+- [Beam](https://github.com/TomaszBojanowski/beam), a GNOME app that sends
+  files, folders and text between devices on the same network.
 
 For source code, issues and documentation, see the repositories of the apps.
 
@@ -40,6 +42,12 @@ Harvest:
 
 ```sh
 flatpak install --user https://flatpak.bojanowski.me/me.bojanowski.Harvest.flatpakref
+```
+
+Beam:
+
+```sh
+flatpak install --user https://flatpak.bojanowski.me/me.bojanowski.Beam.flatpakref
 ```
 
 `openexpress.flatpakrepo` stays for installations that added the repository
