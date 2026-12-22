@@ -12,7 +12,9 @@ published with GitHub Pages at <https://flatpak.bojanowski.me/>:
 - [Harvest](https://github.com/TomaszBojanowski/harvest), a GNOME app that
   imports photos from camera cards and verifies every copy;
 - [Beam](https://github.com/TomaszBojanowski/beam), a GNOME app that sends
-  files, folders and text between devices on the same network.
+  files, folders and text between devices on the same network;
+- [Gpxfilm](https://github.com/TomaszBojanowski/gpxfilm), a GNOME app that
+  makes films of GPX tracks, with the route on a map.
 
 For source code, issues and documentation, see the repositories of the apps.
 
@@ -48,6 +50,12 @@ Beam:
 
 ```sh
 flatpak install --user https://flatpak.bojanowski.me/me.bojanowski.Beam.flatpakref
+```
+
+Gpxfilm:
+
+```sh
+flatpak install --user https://flatpak.bojanowski.me/me.bojanowski.Gpxfilm.flatpakref
 ```
 
 `openexpress.flatpakrepo` stays for installations that added the repository
