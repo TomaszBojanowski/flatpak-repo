@@ -1,8 +1,8 @@
 [Flatpak Ref]
 Name=me.bojanowski.Gpxfilm
 Branch=master
-Title=Gpxfilm
-Comment=Make films of GPX tracks
+Title=gpxfilm
+Comment=Make films from GPX tracks
 Url=https://flatpak.bojanowski.me/repo/
 SuggestRemoteName=bojanowski
 Homepage=https://gpxfilm.bojanowski.me
