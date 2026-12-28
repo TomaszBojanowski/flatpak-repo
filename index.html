@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>bojanowski.me apps</title>
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <style>
   :root {
     color-scheme: light dark;
@@ -94,11 +96,9 @@
         <p>Manage your Garmin watch on Linux: an unofficial Garmin Express client.</p>
       </div>
     </div>
-    <pre><code>flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
-flatpak remote-add --user --if-not-exists bojanowski https://flatpak.bojanowski.me/bojanowski.flatpakrepo
-flatpak install --user bojanowski io.github.tomaszbojanowski.OpenExpress</code></pre>
+    <pre><code>flatpak install --user https://flatpak.bojanowski.me/io.github.tomaszbojanowski.OpenExpress.flatpakref</code></pre>
     <p class="dim">Added the repository earlier under the name <code>openexpress</code>? Keep it: it is the same repository and keeps updating.</p>
-    <p>Source code and issues: <a href="https://github.com/TomaszBojanowski/openExpress">github.com/TomaszBojanowski/openExpress</a></p>
+    <p>Website: <a href="https://openexpress.bojanowski.me">openexpress.bojanowski.me</a>. Source code and issues: <a href="https://github.com/TomaszBojanowski/openExpress">github.com/TomaszBojanowski/openExpress</a></p>
   </section>
 
   <section>
@@ -155,6 +155,7 @@ flatpak install --user bojanowski io.github.tomaszbojanowski.OpenExpress</code><
 
   <footer>
     <p>MSI and MSI product names are trademarks of Micro-Star International Co., Ltd. Baseboard is an independent project and is not affiliated with or endorsed by MSI.</p>
+    <p>This repository counts installs and updates per app and country with self-hosted Umami. Your IP address isn't passed to it. Requests go through Cloudflare, and the files come from GitHub Pages.</p>
   </footer>
 </main>
 </body>

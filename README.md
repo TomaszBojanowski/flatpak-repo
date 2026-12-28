@@ -29,9 +29,7 @@ flatpak install --user https://flatpak.bojanowski.me/io.github.tomaszbojanowski.
 openExpress:
 
 ```sh
-flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
-flatpak remote-add --user --if-not-exists bojanowski https://flatpak.bojanowski.me/bojanowski.flatpakrepo
-flatpak install --user bojanowski io.github.tomaszbojanowski.OpenExpress
+flatpak install --user https://flatpak.bojanowski.me/io.github.tomaszbojanowski.OpenExpress.flatpakref
 ```
 
 Baseboard:
