@@ -1,0 +1,46 @@
+# Maps every published app commit to its version for the download counter.
+name: versions
+on:
+  push:
+    branches: [main]
+    paths: ["repo/refs/heads/app/**", ".github/workflows/versions.yml"]
+permissions:
+  contents: write
+concurrency: versions
+jobs:
+  versions:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          filter: blob:none
+          sparse-checkout: repo/refs/heads/app
+      - name: Write wersje.json to the wersje branch
+        run: |
+          refs=repo/refs/heads/app
+          git log --reverse --format='%H %s' -- "$refs" > "$RUNNER_TEMP/log"
+          : > "$RUNNER_TEMP/versions"
+          skipped=0
+          while read -r commit subject; do
+            for path in $(git diff-tree --root --no-commit-id --name-only -r --diff-filter=AM "$commit" -- "$refs"); do
+              id=$(cut -d/ -f5 <<< "$path")
+              app=${id##*.}
+              if [[ ${subject,,} =~ ^publish\ ${app,,}\ ([0-9]+(\.[0-9]+)+)( |$) ]]; then
+                echo "$(git show "$commit:$path") ${BASH_REMATCH[1]}" >> "$RUNNER_TEMP/versions"
+              else
+                echo "::error::No version for $id in \"$subject\" ($commit)"
+                skipped=1
+              fi
+            done
+          done < "$RUNNER_TEMP/log"
+          jq -Rn '[inputs | split(" ") | {(.[0]): .[1]}] | add' "$RUNNER_TEMP/versions" > "$RUNNER_TEMP/wersje.json"
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          blob=$(git hash-object -w "$RUNNER_TEMP/wersje.json")
+          tree=$(printf '100644 blob %s\twersje.json\n' "$blob" | git mktree)
+          parent=$(git rev-parse -q --verify origin/wersje || true)
+          new=$(git commit-tree "$tree" ${parent:+-p "$parent"} -m "Update versions")
+          git push origin "$new:refs/heads/wersje"
+          exit "$skipped"
