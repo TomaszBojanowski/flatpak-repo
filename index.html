@@ -63,6 +63,24 @@
     overflow-x: auto;
     font-size: 0.9rem;
   }
+  /* The command and the button that copies it. */
+  .command { display: flex; align-items: center; gap: 8px; margin: 0.9rem 0; }
+  .command pre { flex: 1; min-width: 0; margin: 0; }
+  .copy {
+    flex: none;
+    min-width: 84px;
+    min-height: 32px;
+    padding: 4px 14px;
+    border: 1px solid var(--border);
+    border-radius: 9999px;
+    background: var(--card);
+    color: var(--fg);
+    font: inherit;
+    font-size: 0.86rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .copy:hover { background: var(--bg); }
   code { font-family: ui-monospace, "Source Code Pro", monospace; }
   a { color: var(--accent); }
   .dim { color: var(--dim); font-size: 0.92rem; }
@@ -163,5 +181,25 @@
     <p>This repository counts installs and updates per app and country with self-hosted Umami. Your IP address isn't passed to it. Requests go through Cloudflare, and the files come from GitHub Pages.</p>
   </footer>
 </main>
+<script>
+// Each command gets a button that copies it.
+if (navigator.clipboard) document.querySelectorAll("pre").forEach((command) => {
+  const copy = document.createElement("button");
+  copy.type = "button";
+  copy.className = "copy";
+  copy.textContent = "Copy";
+  copy.setAttribute("aria-label", "Copy the command");
+  copy.addEventListener("click", () => {
+    navigator.clipboard.writeText(command.textContent).then(() => {
+      copy.textContent = "Copied";
+      setTimeout(() => { copy.textContent = "Copy"; }, 2000);
+    });
+  });
+  const row = document.createElement("div");
+  row.className = "command";
+  command.replaceWith(row);
+  row.append(command, copy);
+});
+</script>
 </body>
 </html>
